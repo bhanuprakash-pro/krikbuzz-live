@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+  app1:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: [.env]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SIMULATOR: "1"
+    volumes: [db:/data]
+    depends_on:
+      redis:
+        condition: service_healthy
+  app2:
+    build: .
+    ports: ["127.0.0.1:8001:8000"]
+    env_file: [.env]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SIMULATOR: "1"
+    volumes: [db:/data]
+    depends_on:
+      redis:
+        condition: service_healthy
+volumes:
+  db:

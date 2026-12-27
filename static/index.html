@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14243c"><meta name="description" content="Krikbuzz Live — a simulated cricket match centre">
+<title>Krikbuzz Live V4.1 Final Edition</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="header-inner">
+ <button class="brand" data-view="home" aria-label="Krikbuzz Live home"><span class="brand-mark">K<span>•</span></span><span>krikbuzz<span class="brand-live">LIVE</span></span></button>
+ <nav aria-label="Primary navigation" class="top-nav"><button data-view="home">Overview</button><button data-view="live" class="active">Live matches</button><button data-view="upcoming">Schedule</button><button data-view="completed">Results</button><button data-view="teams">Teams</button><button data-view="players">Players</button><button data-view="tournament">Tournament</button><button data-view="fan">Fan hub</button><button data-view="profile">Profile</button></nav>
+ <div class="header-actions"><button class="icon-button notification" id="notify" title="Wicket notifications" aria-label="Enable wicket notifications">♧</button><button class="icon-button motion-control" id="motion" title="Toggle delivery animation" aria-label="Toggle delivery animation" aria-pressed="true">✦</button><button class="icon-button" id="theme" title="Toggle colour theme" aria-label="Toggle colour theme">☾</button><button class="account" id="account">Sign in</button></div>
+</div></header>
+<div class="status-strip"><div class="status-inner"><span id="connection" class="connection"><span class="dot"></span> Connecting</span><span>DEMO SERIES <span class="sep">/</span> T20 · Simulated match data</span><span class="local-time" id="updated">Waiting for match</span></div></div>
+<main id="main" tabindex="-1">
+ <div class="page-heading"><div><div class="eyebrow" id="breadcrumb">MATCH CENTRE</div><h1 id="page-title">Live cricket</h1><p id="page-subtitle">Ball-by-ball match analysis</p></div><div class="label-chip" id="simulation-chip"><span class="dot"></span> Simulation running</div></div>
+ <div class="match-tools"><div class="global-search"><label class="sr-only" for="global-search">Search matches, teams and players</label><input id="global-search" placeholder="Search matches, teams, players…" autocomplete="off"><div id="global-results" hidden></div></div><button class="link-button" id="pin-match">Pin score</button><a class="link-button" id="live-pdf" href="/api/v41/scorecard/demo/1.pdf" download>Scorecard PDF</a><button class="link-button" id="full-score">Full-screen score</button><button class="link-button" id="alerts-open">Alerts</button></div>
+ <div id="match-strip" class="match-strip" aria-label="Match quick navigation"></div>
+ <section id="live-view" class="live-view">
+  <div class="layout"><div class="primary">
+   <section class="score-hero" aria-label="Live match scoreboard">
+    <div class="hero-top"><div><span id="match-badge" class="live-badge"><i></i> LIVE</span><span class="hero-meta" id="match-meta">T20 · Demo series</span></div><span class="hero-matchno" id="match-no">MATCH 01</span></div>
+    <div id="v4-conditions" class="v4-conditions"></div><div class="hero-teams" id="hero-teams"><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="hero-bottom"><div class="hero-context-row"><span class="match-context" id="match-context">Getting ready for the first ball…</span><span class="toss" id="toss"></span></div><div class="rr-group" id="rr-group"></div></div>
+    <div id="chase-progress" class="chase-progress"></div><div id="hero-over" class="hero-over" aria-label="Current or last over"></div><div id="milestone-strip" class="milestone-strip" role="status" aria-live="polite"></div>
+   </section>
+   <nav class="match-tabs" aria-label="Match information"><button data-tab="live" class="active">Live</button><button data-tab="scorecard">Scorecard</button><button data-tab="commentary">Commentary</button><button data-tab="stats">Stats</button><button data-tab="lab">Match lab</button><button data-tab="squads">Playing XI</button></nav>
+   <div id="tab-content"><section class="panel"><div class="loading">Loading scorecard…</div></section></div>
+  </div>
+  <aside class="right-rail">
+   <section class="panel predict-panel"><div class="panel-heading"><div><div class="eyebrow orange">FAN ZONE</div><h2>Predict the next over</h2></div><span class="round-icon">↗</span></div><div class="prediction-info" id="prediction-info">Waiting for match…</div><div class="buckets"><button data-bucket="0-5"><strong>0–5</strong><small>runs</small></button><button data-bucket="6-10"><strong>6–10</strong><small>runs</small></button><button data-bucket="11+"><strong>11+</strong><small>runs</small></button></div><p class="small-text">Correct bucket <b>+10</b> · Adjacent <b>+3</b></p><p class="inline-status" id="predict-status" role="status"></p><div id="my-picks"></div></section>
+   <section class="panel"><div class="panel-heading"><h2>Leaderboard</h2><span class="tag">Selected channel</span></div><div id="leaderboard" class="empty">No points yet. Be the first to predict.</div></section>
+   <section class="panel ai-panel"><div class="panel-heading"><div class="ai-title"><span class="spark">✦</span><div><h2>Ask the match</h2><span id="ai-mode" class="small-text">Match data assistant</span></div></div></div><div class="history-tools"><label for="ask-language" class="small-text">Language</label><select id="ask-language" aria-label="Assistant language"><option value="en">English</option><option value="te">తెలుగు</option></select><button class="link-button" id="clear-ask">Clear conversation</button></div><div id="ask-history" class="ask-history" aria-live="polite"><div class="bubble ai">Ask me about the score, current batter, run rate or top scorer. Answers use this simulated match's data.</div></div><div class="quick-asks"><button data-q="Who is the top scorer?">Top scorer</button><button data-q="Who is on strike?">On strike</button><button data-q="What is the current run rate?">Run rate</button><button data-q="Analyse the match situation">Analysis</button><button data-q="What is the projected score?">Projection</button><button data-q="Pre-match preview">Preview</button><button data-q="Player of the match impact">Impact</button><button data-q="Match strategy">Strategy</button><button data-q="Playing XI recommendation">XI order</button></div><form id="ask-form" class="compose"><label class="sr-only" for="ask-input">Ask a match question</label><input id="ask-input" placeholder="Ask about the match…" maxlength="500" required><button type="button" id="voice" class="small-button" title="Voice input" aria-label="Voice input">♩</button><button class="send" type="submit" aria-label="Send question">↑</button></form></section>
+   <section class="panel chat-panel"><div class="panel-heading"><h2>Fan chat</h2><span class="tag green">● Live</span></div><div id="chat-history" class="chat-history" aria-live="polite"><div class="empty">Join the conversation.</div></div><form id="chat-form" class="compose"><label class="sr-only" for="chat-input">Fan chat message</label><input id="chat-input" placeholder="Write a message…" maxlength="500" required><button class="send" aria-label="Send chat message">↑</button></form><p class="small-text" id="chat-status" role="status">Keep it friendly. Abuse is blocked.</p></section>
+  </aside></div>
+ </section>
+ <section id="other-view" hidden></section>
+ <footer><span>Krikbuzz Live · Independent cricket simulation</span><span>Not affiliated with any live cricket provider. · <button class="link-button" id="photo-credits">Artwork credits</button></span></footer>
+</main>
+<div id="pinned-score" hidden></div><dialog id="alerts-dialog"><div class="dialog-header"><h2>Match notifications</h2><button class="close" id="close-alerts" aria-label="Close notifications">×</button></div><div id="alert-list"></div><button class="link-button" id="clear-alerts">Clear alerts</button></dialog><div id="toast" role="status" aria-live="polite"></div>
+<dialog id="auth-dialog"><div class="dialog-header"><h2>Welcome to Krikbuzz</h2><button class="close" id="close-auth" aria-label="Close sign in">×</button></div><p>Watch cricket without an account. Sign in for predictions, fan chat and notifications.</p><div class="auth-switch"><button id="login-tab" class="active">Sign in</button><button id="signup-tab">Create account</button></div><form id="auth-form"><label id="name-label" hidden>Display name<input id="auth-name" autocomplete="name" maxlength="60"></label><label>Email<input id="auth-email" type="email" autocomplete="email" required></label><label>Password<input id="auth-password" type="password" minlength="8" autocomplete="current-password" required></label><button class="primary-btn" type="submit" id="submit-auth">Sign in</button><p id="auth-error" role="alert"></p></form></dialog>
+<dialog id="credits-dialog"><div class="dialog-header"><h2>Artwork attribution</h2><button class="close" id="close-credits" aria-label="Close credits">×</button></div><div id="credit-list" class="credit-list"></div></dialog>
+<script src="/app.js" defer></script>
+<script src="/v4-ui.js" defer></script>
+<script src="/v41-ui.js" defer></script>
+<script src="/startup.js" defer></script>
+</body></html>

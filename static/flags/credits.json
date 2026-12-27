@@ -1,0 +1,42 @@
+{
+  "AUS": {
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+    "license": "Public domain"
+  },
+  "IND": {
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+    "license": "Public domain"
+  },
+  "NZ": {
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+    "license": "Public domain"
+  },
+  "ENG": {
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_England.svg",
+    "license": "Public domain"
+  },
+  "SA": {
+    "source": "https://github.com/googlefonts/noto-emoji",
+    "license": "Noto Color Emoji flag glyph; see NOTO-LICENSE.txt"
+  },
+  "PAK": {
+    "source": "https://github.com/googlefonts/noto-emoji",
+    "license": "Noto Color Emoji flag glyph; see NOTO-LICENSE.txt"
+  },
+  "SL": {
+    "source": "https://github.com/googlefonts/noto-emoji",
+    "license": "Noto Color Emoji flag glyph; see NOTO-LICENSE.txt"
+  },
+  "AFG": {
+    "source": "https://github.com/googlefonts/noto-emoji",
+    "license": "Noto Color Emoji flag glyph; see NOTO-LICENSE.txt"
+  },
+  "BAN": {
+    "source": "https://github.com/googlefonts/noto-emoji",
+    "license": "Noto Color Emoji flag glyph; see NOTO-LICENSE.txt"
+  },
+  "WI": {
+    "source": "Original Krikbuzz team-code badge (not official West Indies crest)",
+    "license": "Original project asset"
+  }
+}
