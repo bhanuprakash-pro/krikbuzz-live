@@ -198,3 +198,13 @@ Krikbuzz_Live_Final/
 ```
 
 Original small player stickers are procedural illustrations, not exact likenesses or copied provider art. Flag attribution is available in the footer. Real-world stats, official DLS, complete ICC Test playing conditions, a calibrated prediction model, true motion tracking, real cloud hosting and production security/scaling guarantees are intentionally outside this demo's scope.
+
+## Final submission update
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, data model and trade-offs. The All Overs tab shows current fixture innings, bowler, delivery symbols, over totals and dismissals, with expandable commentary. Voice questions auto-submit after final recognition and answers are spoken; typed questions can opt in to audio. Browser speech support varies. Moderation is best effort. The additive `GET /api/matches/{mid}/overs?match_no=1` returns compact delivery records.
+
+### Evaluation login
+Use Sign in → create account with a disposable email and a unique password to test fan features. Admin credentials are configured privately through environment variables; no public admin password is provided. If the evaluator requires a pre-created test login, create a dedicated fan account on the deployed service and supply it through the approved submission channel. Free-host database resets can invalidate accounts.
+
+### AI usage log (development disclosure)
+ChatGPT assisted with source generation, iterative UI and feature changes, architecture documentation and regression testing. Gemini is an optional runtime component for grounded answer selection and chat moderation. The developer must review the implementation, verify deployment and disclose AI assistance according to the assignment rules; this is not a claim of unaided authorship.

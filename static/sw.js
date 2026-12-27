@@ -1,4 +1,4 @@
-const CACHE='krikbuzz-final-1', SHELL=["/", "/styles.css", "/app.js", "/v4-ui.js", "/v41-ui.js", "/startup.js", "/icon.svg", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/flags/AUS.png", "/flags/ENG.png", "/flags/IND.png", "/flags/NZ.png", "/flags/SA.png", "/flags/PAK.png", "/flags/SL.png", "/flags/AFG.png", "/flags/BAN.png", "/flags/WI.png", "/flags/credits.json"];
+const CACHE='krikbuzz-final-2', SHELL=["/", "/styles.css", "/app.js", "/v4-ui.js", "/v41-ui.js", "/startup.js", "/final-update.js", "/icon.svg", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/flags/AUS.png", "/flags/ENG.png", "/flags/IND.png", "/flags/NZ.png", "/flags/SA.png", "/flags/PAK.png", "/flags/SL.png", "/flags/AFG.png", "/flags/BAN.png", "/flags/WI.png", "/flags/credits.json"];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

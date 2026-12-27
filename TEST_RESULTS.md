@@ -21,3 +21,10 @@ Actual development-environment observations on Linux (Python 3.12, FastAPI, Uvic
 The new project runs on a fresh krikbuzz_final.db database. Old-edition records are not migrated. The 45-match round robin describes default rotation per channel; custom admin fixtures may change the schedule. All match outcomes, telemetry, player abilities, injuries and analytics are simulated and not official live cricket information. Squads include historically real international player names but are not official current playing XIs.
 
 To reproduce: test.bat or manual instructions in README.md. Tests use disposable databases and servers.
+
+## Submission update regression
+- Existing pytest suite: 47 passed in 19.47 seconds in the update environment.
+- Node syntax checks: app.js and final-update.js passed.
+- Live microphone, speech playback, hosted Gemini and hosted 50-client load test not rerun for this update.
+
+- New overs/moderation API test passed (in targeted run). Local 50-client WebSocket load test passed: 4 ordered balls/client, max live latency 72.6 ms, 4 missed balls recovered. A subsequent combined regression run timed out; no full combined pass is claimed.
